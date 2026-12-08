@@ -9,7 +9,7 @@ import argparse
 # 4 subsets
 SUBSETS = ["math/arithmetic", "math/gsm8k_easy", "code/python_math", "code/mbpp_easy"]
 
-# Chaque famille = la moyenne de ses 2 sous-tests
+# Each family is a list of subsets. The final score is the average of the two families.
 FAMILIES = {"math": ["math/arithmetic", "math/gsm8k_easy"],
             "code": ["code/python_math", "code/mbpp_easy"]}
 
