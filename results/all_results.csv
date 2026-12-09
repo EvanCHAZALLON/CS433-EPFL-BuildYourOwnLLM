@@ -1,0 +1,2 @@
+run,model,bpb_fineweb,bpb_finemath,bpb_codeparrot,bpb_gsm8k,bpb_tinygsm,bpb_mbpp,arithmetic,arithmetic_se,gsm8k_easy,gsm8k_easy_se,python_math,python_math_se,mbpp_easy,mbpp_easy_se,math,math_se,code,code_se,final_score,final_score_se,arithmetic_n,gsm8k_easy_n,mbpp_easy_n,python_math_n
+smoke,sft:smoke,1.0200,1.3100,0.8800,1.5000,0.9000,1.4000,0.00,0.00,10.00,9.49,0.00,0.00,0.00,0.00,5.00,4.74,0.00,0.00,2.50,2.37,9,10,7,14
