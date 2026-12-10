@@ -1,0 +1,9 @@
+2026-12-09 20:29:48,074 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /Users/evanchazallon/.cache/nanochat/base_checkpoints/A3 with step 1526
+2026-12-09 20:29:48,155 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 4, 'n_head': 2, 'n_kv_head': 2, 'n_embd': 256, 'window_pattern': 'L'}
+fineweb      1.3690 bpb
+finemath     1.1779 bpb
+codeparrot   1.0299 bpb
+gsm8k        1.5667 bpb  (1000 conversations)
+tinygsm      0.9836 bpb  (1000 conversations)
+mbpp         1.5585 bpb  (469 conversations)
+Wrote : results/A3_bpb.json

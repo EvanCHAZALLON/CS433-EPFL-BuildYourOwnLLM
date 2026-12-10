@@ -1,4 +1,4 @@
-"""Bits per byte of a pretrained model on fixed held-out texts (3 pretraining texts, 3 solution sets).
+"""Bits per byte of a pretrained model on fixed held-out evaluation sets (3 pretraining texts, 3 solution sets).
 
 Usage: python -m scripts.eval_bpb --run A1
 Output: results/<run>_bpb.json
