@@ -7,10 +7,10 @@ export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 
 
 DATA_CONFIG="${DATA_CONFIG:-configs/data/my_config.json}"
-MIXTURE="${MIXTURE:-fineweb:0.5,finemath:0.3,codeparrot:0.2}"
+MIXTURE="${MIXTURE:-fineweb:0.2,finemath:0.45,codeparrot:0.35}"
+ITERS="${ITERS:-6966}"
+BATCH="${BATCH:-512}"
 DEPTH="${DEPTH:-12}"
-ITERS="${ITERS:-2520}"
-BATCH="${BATCH:--1}"
 SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1}"
 RL_MATH="${RL_MATH:-0}"
 RL_CODE="${RL_CODE:-0}"
