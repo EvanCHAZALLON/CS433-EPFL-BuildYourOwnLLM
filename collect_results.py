@@ -111,15 +111,57 @@ def collect(results_dir):
 def run_sort_key(run):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", run)]
 
+
+#Functions to print results in a spreadsheet-friendly format
+def print_for_sheet(runs, run_names, what="bpb"):
+    if what == "bpb":
+        cols, digits = ["bpb_" + s for s in BPB_SOURCES], 4
+    else:
+        cols, digits = [s.split("/")[1] for s in SUBSETS], 1
+    for run in run_names:
+        row = runs.get(run, {})
+        cells = ["" if row.get(c) is None else f"{row[c]:.{digits}f}".replace(".", ",") for c in cols]
+        print("\t".join(cells))
+
+
+#Compare run to the best run, print a summary of the differences and whether they are significant or not (2 SE threshold)
+def print_comparison(runs, run_names):
+    rows = [(r, runs[r]) for r in run_names if "final_score" in runs.get(r, {})]
+    if not rows:
+        print("None of these runs have a final score.")
+        return
+    rows.sort(key=lambda x: x[1]["final_score"], reverse=True)
+    best, b = rows[0]
+    print(f"{'run':<10}{'final':>8}{'± SE':>7}{'math':>7}{'code':>7}   vs {best}")
+    for run, r in rows:
+        line = f"{run:<10}{r['final_score']:>8.2f}{r.get('final_score_se', 0):>7.2f}{r['math']:>7.2f}{r['code']:>7.2f}"
+        if run != best:
+            diff = r["final_score"] - b["final_score"]
+            se = math.sqrt(b.get("final_score_se", 0) ** 2 + r.get("final_score_se", 0) ** 2)
+            verdict = "significant" if abs(diff) > 2 * se else "not significant (equivalent)"
+            line += f"   {diff:+.2f} ± {se:.2f} -> {verdict}"
+        print(line)
+
+
+
 #Main function : parse args, collect results, write CSV
 def main():
-    parser = argparse.ArgumentParser(description="Collect results from results/*.json and results/*_bpb.json into a CSV file")
-    parser.add_argument("--results-dir", default="results", help="folder containing <run>.json and <run>_bpb.json files")
-    parser.add_argument("--out", default=None, help="output CSV file (default: <results-dir>/all_results.csv)")
+    parser = argparse.ArgumentParser(description="Gather results/*.json into one CSV, one run per line.")
+    parser.add_argument("--results-dir", default="results", help="directory with <run>.json and <run>_bpb.json")
+    parser.add_argument("--out", default=None, help="output CSV (default: <results-dir>/all_results.csv)")
+    parser.add_argument("--sheet", default=None, help="comma-separated runs (e.g. A0,A1): print values ready to paste into the tracking sheet")
+    parser.add_argument("--what", default="bpb", choices=["bpb", "scores"], help="with --sheet: losses (columns O-T) or scores (columns U-X)")
+    parser.add_argument("--compare", default=None, help="comma-separated runs (e.g. C0,C1,C2): ranking and significance of the gaps")
     args = parser.parse_args()
     out = args.out or os.path.join(args.results_dir, "all_results.csv")
 
     runs = collect(args.results_dir)
+    if args.sheet:
+        print_for_sheet(runs, args.sheet.split(","), args.what)
+        return
+    if args.compare:
+        print_comparison(runs, args.compare.split(","))
+        return
     if not runs:
         print(f"No result files found in {args.results_dir}/")
         return
