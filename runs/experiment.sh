@@ -23,6 +23,8 @@ RL_TAG="${RL_TAG:-final_d2}"
 OUT="${OUT:-submission}"
 
 mkdir -p "$NANOCHAT_BASE_DIR"
+command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+[ -d ".venv" ] || uv venv
 uv sync --extra gpu
 source .venv/bin/activate
 if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="python -m"; SEP=""; fi
