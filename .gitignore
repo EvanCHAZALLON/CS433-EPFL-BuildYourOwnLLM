@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 wandb/
-submission*/
+submission_*/
 .env
 .DS_Store
 .pytest_cache/

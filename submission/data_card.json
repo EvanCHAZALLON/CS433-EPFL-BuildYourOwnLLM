@@ -1,0 +1,111 @@
+{
+  "team": "<EvanThomasVadim>",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 35% of the final mixture (10 shards, sized for about one pass, no repetition). Deduplicated Python files from GitHub. Batch A showed it is the source that lowers the loss on code and on the TinyGSM and MBPP solutions (A2, 30% CodeParrot: -52% on CodeParrot, -33% on TinyGSM and -47% on MBPP solutions vs FineWeb only). Math and code data are complementary, so the final mixture keeps both."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 12
+      },
+      "train_docs": 1254148,
+      "contaminated_removed": 12,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 45% of the final mixture (12 shards, sized for about one pass, no repetition). Educational math web pages. Batch A showed it is the source that lowers the loss on math texts and on GSM8K solutions (A1, 30% FineMath: -33% on FineMath and -12% on GSM8K solutions vs FineWeb only), which code data does not do (A2: +2% on GSM8K solutions)."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining, 20% of the final mixture (4 shards). General English web text; also the only source used to train the shared tokenizer, left unmodified as required. Kept at 20% so the model still reads the natural-language statements of the math and code problems: going from 100% to 20% FineWeb raised the FineWeb loss of our proxy models by under 8%, while the loss on math, code and solution texts dropped by 18 to 59% (batches A and B, figure F1)."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7098,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "SFT, 4 epochs (as in the baseline). GSM8K train: human-written grade-school word problems with step-by-step solutions and calculator calls. Same distribution and answer format (####) as the gsm8k_easy sub-test, without its test problems; the only SFT source that teaches the calculator tool."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, 4 epochs (as in the baseline). GSM8K train: human-written grade-school word problems with step-by-step solutions and calculator calls. Same distribution and answer format (####) as the gsm8k_easy sub-test, without its test problems; the only SFT source that teaches the calculator tool."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, 8 epochs (as in the baseline). MBPP train, prompt and validation splits (474 short Python tasks; never the test split, task ids 11-510). Same prompt template as the mbpp_easy sub-test ('Your code should pass this test')."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, 0.2 epoch (the first 20% of the shuffled GSM-derived subset). Rephrased and augmented GSM8K train problems, written by an LLM (allowed by the rules as a catalog dataset). The only change of our final SFT mixture with respect to the baseline mixture: it gives many more GSM8K-style problems and raised gsm8k_easy from 9.5% (C0) to 20.4% (C2), the largest gain of batch C."
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 46000
+      },
+      "train_docs": 46000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, 1 epoch over 46,000 conversations (as in the baseline). General chat data, kept to limit the forgetting of general language during SFT; it is not targeted by any sub-test."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 21000
+      },
+      "train_docs": 21000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, 1 epoch over 21,000 problems (as in the baseline). Math word problems solved by a Python function solution(), in exactly the format of the python_math sub-test (program-of-thought). A larger build (100,000 problems, variant C1) raised python_math from 42.5% to 49.5%, but combining it with MetaMathQA (C4) did not beat the final recipe (C2), so the smaller build was kept."
+    }
+  ],
+  "notes": "Pretraining: d12 on the mixture fineweb:0.2, finemath:0.45, codeparrot:0.35 (variant B1), chosen on small proxy models (d4, 100M tokens). We compared the loss of each mixture on 6 fixed held-out texts (FineWeb, FineMath, CodeParrot, and GSM8K, TinyGSM and MBPP solutions) and kept the mixture with the lowest loss on the math, code and solution texts, accepting a small increase of the FineWeb loss (batches A and B, figure F1). Shards are sized so that FineMath and CodeParrot are seen about once (no repetition). SFT: mixture gsm8k:4, mbpp:8, tinygsm:1, smoltalk:1, metamathqa:0.2 (variant C2), chosen on the full validation suite among 5 variants that each change one thing from the baseline mixture (batch C, figure F2): C1 used 100,000 TinyGSM problems instead of 21,000, C2 added MetaMathQA, C3 added Magicoder (which lowered the score: final 13.8 vs 17.0 for C0) and C4 combined C1 and C2. C2 had the best final score (20.9 +/- 1.4); C4 was statistically equivalent (gap -0.66 +/- 2.00 points), so we kept C2, the simpler recipe. The SFT checkpoint kept is step 100 of C2 (best checkpoint on the validation suite, figure F7). RL: starting from that checkpoint, we ran the course RL stage (chat_rl.py) on math problems only, with 2e7 math tokens and 0 code tokens (variant D2, chosen on the validation suite among the RL variants of batch D). Its problems are fixed by the course and its rollouts are training compute (C_RL), not training data, as allowed by the rules. Final model (B1 + C2 step 100 + D2): final score 31.60 on the validation suite, C_total = 2.888e18 FLOPs = 96.27% of B (pretraining 94.21%, SFT 1.35%, RL 0.71%). No filter or model-based selection was used, so C_data = 0. All data comes from the course catalog through the standard pipeline, whose automatic decontamination against the validation suite removed the documents counted in contaminated_removed; no test data (GSM8K test, MBPP test split, MAWPS, ASDiv, SVAMP, HumanEval, ...) was used anywhere in training or prompts, and no synthetic data of our own was created.",
+  "data_flops": 0.0
+}
