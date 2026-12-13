@@ -1,0 +1,46 @@
+{
+  "team": "EvanThomasVadim",
+  "sources": [
+    {
+      "name": "fineweb",
+      "how_used": ""
+    },
+    {
+      "name": "finemath",
+      "how_used": ""
+    },
+    {
+      "name": "codeparrot",
+      "how_used": ""
+    },
+    {
+      "name": "gsm8k",
+      "how_used": ""
+    },
+    {
+      "name": "mbpp",
+      "how_used": ""
+    },
+    {
+      "name": "metamathqa",
+      "how_used": ""
+    },
+    {
+      "name": "tinygsm",
+      "how_used": ""
+    },
+    {
+      "name": "tinygsm_big",
+      "how_used": ""
+    },
+    {
+      "name": "smoltalk",
+      "how_used": ""
+    },
+    {
+      "name": "magicoder",
+      "how_used": ""
+    }
+  ],
+  "notes": ""
+}

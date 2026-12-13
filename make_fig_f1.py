@@ -81,7 +81,7 @@ def main():
     data = read_losses(args.csv)
     runs = args.runs.split(",")
 
-    # Vérifications : des messages clairs plutôt qu'une erreur obscure
+    
     missing = [r for r in runs + [args.ref] if r not in data]
     if missing:
         raise SystemExit(f"pas de loss dans {args.csv} pour : {', '.join(missing)}")
